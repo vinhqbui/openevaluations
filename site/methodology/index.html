@@ -15,7 +15,7 @@
 <body>
 <div class="nav"><div class="wrap">
   <a class="brand" href="/"><b>o</b> openevaluations</a>
-  <nav><a href="/tracker/">Tracker</a><a href="/handoff/">Handoff</a><a href="/datasets/">Datasets</a><a href="/runs/">Runs</a><a href="/methodology/">Methodology</a><a href="https://open.margincode.dev/">Margincode</a><a href="https://github.com/vinhqbui/openevaluations">GitHub</a></nav>
+  <nav><a href="/tracker/">Tracker</a><a href="/method/context/">Context</a><a href="/handoff/">Handoff</a><a href="/datasets/">Datasets</a><a href="/runs/">Runs</a><a href="/methodology/">Methodology</a><a href="https://open.margincode.dev/">Margincode</a><a href="https://github.com/vinhqbui/openevaluations">GitHub</a></nav>
 </div></div>
 <main class="wrap" style="max-width:860px">
 <header class="page">
@@ -54,7 +54,7 @@
 <h2 id="schema">Results format: oe/1</h2>
 <p>A run is a JSON Lines file. Line 1 is the run: dataset and revision, agent name and version, model, arm, harness versions, machine, budget, pre-registration and flags. Every following line is one session. Schemas: <a href="/data/schema/run.schema.json">run.schema.json</a>, <a href="/data/schema/session.schema.json">session.schema.json</a>. A run on a private task set publishes only its run line and an aggregate. Its sessions and task names stay private.</p>
 
-<h2>Statistics</h2>
+<h2 id="statistics">Statistics</h2>
 <ul>
   <li><b>Acceptance</b> is reported with a Wilson 95% interval.</li>
   <li><b>Cost per accepted task</b> is total spend over accepted sessions, with a session bootstrap.</li>
