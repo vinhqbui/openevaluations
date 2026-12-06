@@ -189,10 +189,11 @@ def main(argv=None):
     p.add_argument("paths", nargs="*", default=[str(REPO / "runs")])
     p.set_defaults(fn=_validate)
 
-    p = sub.add_parser("import-scholion", help="convert scholion bench/results into run files")
-    p.add_argument("results", help="scholion's bench/results directory")
+    p = sub.add_parser("import-scholion",
+                       help="convert Margincode's (formerly Scholion's) bench/results into run files")
+    p.add_argument("results", help="the bench/results directory of an open-margincode checkout")
     p.add_argument("--out", default=str(REPO / "runs"))
-    p.add_argument("--source-url", default="https://github.com/vinhqbui/scholion/tree/main/bench/results")
+    p.add_argument("--source-url", default="https://github.com/margincode-dev/open-margincode/tree/main/bench/results")
     p.set_defaults(fn=_import_scholion)
 
     p = sub.add_parser("import-harbor", help="convert Harbor job directories into run files")

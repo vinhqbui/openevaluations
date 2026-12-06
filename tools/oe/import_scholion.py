@@ -1,7 +1,8 @@
 """Imports scholion-bench results (bench/results/**/{rows.jsonl,meta.json}) as oe/1 run files.
 
 One results directory becomes one run. Retrieval results (rows without an `arm`) are not agent
-runs and are skipped. Transcripts were never committed, so trajectories are `none`.
+runs and are skipped. Transcripts were never committed, so trajectories are `none`. The harness is
+Margincode's (called Scholion until 2026-11-12); run ids keep the `scholion-` prefix.
 """
 
 import json
@@ -36,7 +37,22 @@ def _provider(model):
     return "anthropic"
 
 
-def convert_dir(d, run_id):
+# meta.json keys that say which condition a cell ran under (noise level, memory, isolation)
+EXTRA = ("av_mcp", "hook_args", "noise", "noise_seed", "memory", "plain_records", "agent_isolation")
+
+
+def _prereg(d, root):
+    """PREREG.md of the run directory, else of the result it is a cell of (never above root)."""
+    up = 0
+    while True:
+        if (d / "PREREG.md").exists():
+            return "../" * up + "PREREG.md"
+        if root is None or d.parent == d or d.parent.resolve() == Path(root).resolve():
+            return None
+        d, up = d.parent, up + 1
+
+
+def convert_dir(d, run_id, root=None):
     d = Path(d)
     meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     rows = [json.loads(l) for l in (d / "rows.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -45,22 +61,22 @@ def convert_dir(d, run_id):
     model = (meta.get("models") or ["unknown"])[0]
     provider = _provider(model)
     version = (meta.get("claude_version") or "").split(" ")[0] or None
-    prereg = d / "PREREG.md"
-    extra = {k: meta[k] for k in ("av_mcp", "hook_args") if k in meta}
+    rev = None if meta.get("av_rev") in (None, "unknown") else meta["av_rev"]
+    extra = {k: meta[k] for k in EXTRA if k in meta}
     run = {
         "type": "run",
         "schema_version": SCHEMA_VERSION,
         "id": run_id,
         "date": _date(meta["date"]),
-        "dataset": {"name": _dataset(tasks), "version": None, "rev": meta.get("av_rev"), "visibility": "public"},
+        "dataset": {"name": _dataset(tasks), "version": None, "rev": rev, "visibility": "public"},
         "agent": {"name": "claude-code", "version": version},
         "model": {"provider": provider, "name": model},
         "config": {"arm": arms[0] if len(arms) == 1 else "multi", "arms": arms,
                    "attempts_per_task": max((r.get("rep", 1) for r in rows), default=1)},
-        "harness": {"runner": "scholion-bench", "scholion_rev": meta.get("av_rev"), "extra": extra},
+        "harness": {"runner": "scholion-bench", "scholion_rev": rev, "extra": extra},
         "machine": {"kind": "local", "os": None, "sandbox": None},
         "budget": None,
-        "prereg": "PREREG.md" if prereg.exists() else None,
+        "prereg": _prereg(d, root),
         "seed": meta.get("seed"),
         "flags": [],
         "source": None,
@@ -119,7 +135,7 @@ def import_tree(root, out_dir, source_url=None):
         if not (d / "meta.json").exists() or '"arm"' not in first:
             continue
         rid = _run_id(root, d)
-        run, ss = convert_dir(d, rid)
+        run, ss = convert_dir(d, rid, root=root)
         if source_url:
             run["source"] = f"{source_url.rstrip('/')}/{d.relative_to(root).as_posix()}"
         written.append(runfile.write(out_dir / f"{rid}.jsonl", run, ss))
