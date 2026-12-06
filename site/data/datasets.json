@@ -4,19 +4,26 @@
    "agents": [
     "claude-code"
    ],
-   "runs": 4,
-   "sessions": 300,
+   "runs": 33,
+   "sessions": 1624,
    "tasks": [
+    "relay-bus-resubscribe",
+    "relay-coupon-days-left",
     "relay-coupon-remove",
     "relay-customer-region",
+    "relay-delete-order",
     "relay-ledger-refund",
+    "relay-ledger-revenue",
     "relay-line-taxes",
     "relay-money-plain",
+    "relay-order-can-cancel",
+    "relay-order-comments",
     "relay-order-ids",
     "relay-product-slug",
     "relay-quote-split",
     "relay-refund-event",
-    "relay-store-count"
+    "relay-store-count",
+    "relay-tax-with-rate"
    ]
   },
   "tallyho-cold": {
