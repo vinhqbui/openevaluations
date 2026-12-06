@@ -51,7 +51,7 @@ def _logdir(tmp_path, count="session-start\npost-edit\nstop\n", pack="# Task\nst
     (d / "hooks.err").write_text(err)
     fin = {"checkpoint_ok": True, "healthz": "ok", "record_count": 2} if finish is None else finish
     (d / "finish.json").write_text(json.dumps(fin))
-    (d / "av-version.txt").write_text("margincode 0.0.4\n")
+    (d / "av-version.txt").write_text("margincode 0.0.7\n")
     return d
 
 
@@ -60,7 +60,7 @@ def test_evaluate_valid_session_reports_counts(tmp_path):
     assert "oe_invalid" not in m
     assert m["av_hook_counts"] == {"session-start": 1, "post-edit": 1, "stop": 1}
     assert m["av_pack_chars"] == m["av_hook_chars"] == len("# Task\nstuff") and m["av_records"] == 2
-    assert m["av_checkpoint_ok"] is True and m["av_version"] == "margincode 0.0.4"
+    assert m["av_checkpoint_ok"] is True and m["av_version"] == "margincode 0.0.7"
 
 
 @pytest.mark.parametrize("kw, reason", [
@@ -147,17 +147,17 @@ def test_start_body_matches_the_bench_request():
 
 
 def test_the_pin_names_the_margincode_release_archive():
-    assert av_settings.AV_RELEASE == "release/0.0.4"
-    assert av_settings.TARBALL == "margincode-v0.0.4-x86_64-unknown-linux-gnu"
+    assert av_settings.AV_RELEASE == "release/0.0.7"
+    assert av_settings.TARBALL == "margincode-v0.0.7-x86_64-unknown-linux-gnu"
     assert av_settings.URL == ("https://github.com/margincode-dev/open-margincode/releases/download/"
-                               "release/0.0.4/margincode-v0.0.4-x86_64-unknown-linux-gnu.tar.gz")
+                               "release/0.0.7/margincode-v0.0.7-x86_64-unknown-linux-gnu.tar.gz")
 
 
 def test_the_tracker_workflow_runs_the_pinned_release():
     wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "tracker.yml").read_text(encoding="utf-8")
     assert f"--ak av_version={av_settings.AV_RELEASE}" in wf
     assert f"scholion_rev='\"{av_settings.AV_RELEASE}\"'" in wf
-    assert "release/0.0.2" not in wf
+    assert "release/0.0.2" not in wf and "release/0.0.4" not in wf
 
 
 def test_the_unset_sha256_can_never_match():
@@ -318,9 +318,9 @@ def test_harbor_agent_options_and_settings(tmp_path):
     assert set(a.config_source["hooks"]) == {"SessionStart", "PostToolUse", "PreToolUse", "Stop"}
     with pytest.raises(ValueError, match="av_version"):
         ClaudeCodeAv(logs_dir=tmp_path, model_name="anthropic/deepseek-flash", av_version="release/9.9.9")
-    assert a.options.av_version == "release/0.0.4"
-    with pytest.raises(ValueError, match="only release/0.0.4"):  # a 0.0.2 command line is refused, not run on 0.0.4
-        ClaudeCodeAv(logs_dir=tmp_path, model_name="anthropic/claude-haiku-5-5", av_version="release/0.0.2")
+    assert a.options.av_version == "release/0.0.7"
+    with pytest.raises(ValueError, match="only release/0.0.7"):  # a 0.0.4 command line is refused, not run on 0.0.7
+        ClaudeCodeAv(logs_dir=tmp_path, model_name="anthropic/claude-haiku-5-5", av_version="release/0.0.4")
     assert _commands(a.config_source)["PostToolUse"] == PINNED["PostToolUse"]
 
 

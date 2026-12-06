@@ -79,7 +79,7 @@ jobs:
             agent: oe_agents.claude_code_av:ClaudeCodeAv
             arm: av
             model: anthropic/claude-haiku-5-5
-            extra: "--ak max_turns=40 --ak av_version=release/0.0.4"
+            extra: "--ak max_turns=40 --ak av_version=release/0.0.7"
           - leg: opencode-cold
             family: opencode
             agent: opencode
@@ -131,7 +131,7 @@ jobs:
             extra="$extra --ak version=$GOOSE_VERSION --ae GOOSE_VERSION=$GOOSE_VERSION"
           fi
           if [ "${{ matrix.arm }}" = av ]; then
-            scholion_rev='"release/0.0.4"'
+            scholion_rev='"release/0.0.7"'
             uv run python -m oe_agents.av_settings fetch   # the pinned release, checked once before any trial
           fi
           kwargs=$(python3 -c 'import json,sys; a=sys.argv[1:]; print(json.dumps({k: int(v) if v.isdigit() else v for k, _, v in (a[i+1].partition("=") for i in range(len(a)) if a[i] == "--ak")}))' $extra)

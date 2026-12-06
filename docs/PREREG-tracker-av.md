@@ -157,3 +157,69 @@ on failures, and what is compared.
   sessions per arm: descriptive, no claim. The rows of 2026-11-20 (release 0.0.2) and of this run
   may be shown side by side, each labelled with its release. A difference between the two runs is
   not a tested effect: they are different days, 12 sessions each.
+
+## Amendment 2026-12-06: the av arm on Margincode release 0.0.7
+
+Written and pushed before any trial with release 0.0.7. Release 0.0.7 was published on
+2026-12-05 from `margincode-dev/open-margincode`; from this amendment on the av arm runs it.
+Everything in the amendments of 2026-11-20 and 2026-11-21 that is not named here stays as it
+is: the model, the four legs, their flags, `-k 3 -n 4 -r 1`, the smoke trial before each leg,
+the budget and its caps, the rule on failures, the validity conditions as the 2026-11-21
+amendment judges them, the order, publication whatever the rows show, and what is compared.
+
+- **Release:** `release/0.0.7`, archive `margincode-v0.0.7-x86_64-unknown-linux-gnu.tar.gz`,
+  sha256 `9a8e4a7dd9c0f41e12deac57264baca07008b07fdcde763b4ea3413ba57fec4f`, pinned in
+  `agents/oe_agents/av_settings.py`; the av leg passes `--ak av_version=release/0.0.7`, and
+  `tracker.yml` names the same release. The archive was downloaded fresh on 2026-12-06 and
+  matched both the release's published `.sha256` file and that sum, before this was pushed. It
+  holds the same three binaries, `av`, `margincode` and `margincode-daemon`.
+- **The arm is set up as before.** The harness is unchanged apart from the pin: the same
+  install, setup, task start, byte-for-byte check and swap of `/app`, the same four hook
+  commands (a test pins them) with `AV_HOOK_WAIT_SECS=0`, no MCP server and no semantic index.
+  The daemon runs inside each trial's own container, as before.
+- **What the releases since 0.0.4 change in what the agent is told or in how the hooks
+  behave.** This is the product being measured, not the harness:
+  - packs are built by packer version 18 (0.0.4 had an earlier version): a first pack ranks
+    the files and symbols a goal names higher, a pack can carry a *Constitution* section (only
+    when the repository has one; the task repositories have none) and a *Questions* section
+    (only when a question is open; the arm has no `ask` tool, so none is);
+  - `av record` stores an anchor on a method's bare name as the method, and prints a
+    `warning:` line when the name is ambiguous;
+  - each hook waits on the daemon for at most its own budget (`session-start` 15 s, `pre-read`
+    3 s, `post-edit` 5 s, `stop` 10 s) and then lets the agent go on. A SessionStart hook that
+    gives up prints no pack, and a post-edit hook that gives up writes a line to its stderr, so
+    either makes the session invalid under the existing conditions; the conditions do not
+    change for this;
+  - the text of the SessionStart line that asks for the record and of the Stop hook's request
+    is the same as in 0.0.4.
+
+  Releases 0.0.5 to 0.0.7 also change the daemon's handling of other hosts' requests,
+  backups, dreams, MCP sessions and extensions. The arm uses none of these.
+- **Checked before the first trial, with no model call.** On 2026-12-06 the arm's install,
+  setup (`av up` and `av repo add`), task start and the four hook commands were run on this
+  archive in the `compound-discounts` task image, with Claude Code's stdin written by hand
+  (its `cwd` the workspace's real path, as Claude Code reports it). The SessionStart hook
+  printed a 657-token pack and then the record line, the Stop hook blocked once on the
+  unrecorded change and let the stop through after a record, and the log directory it left
+  evaluates as valid. The smoke trial is the first run with Claude Code's own stdin.
+- **Pools.** Sessions on release 0.0.7 are a new cell. They are never pooled with, or tested
+  against, sessions on releases 0.0.2 or 0.0.4.
+- **CLI versions** are the latest when the run starts, read once at 05:27 UTC on 2026-12-06
+  before the first leg and pinned with `--ak version=`: Claude Code `2.1.337` (npm, both Claude
+  Code legs), OpenCode `1.19.6` (npm `opencode-ai`), goose `v1.62.0` (its latest GitHub release,
+  also passed as `GOOSE_VERSION`). Harbor `0.25.0`. On 2026-11-21 they were Claude Code
+  `2.1.330` and goose `v1.60.2`, so a row of this run and a row of that day differ in those
+  CLIs' versions as well as in the release.
+- **Order.** Cold, av, OpenCode, goose, one at a time, all on 2026-12-06 (UTC). The av leg
+  starts only if its smoke session is valid under the four conditions; if it is not, no av leg
+  runs and the report says why.
+- **Spend limits for this run,** set by the owner on top of the pre-registered caps, which
+  stay: the run stops, and the report says where, if the total spent passes $1.50, or if one
+  leg costs more than three times that leg on 2026-11-21 (cold $0.0545, av $0.0580, OpenCode
+  $0.0450, goose $0.0614). Every session that ran is imported, whatever stops the run.
+- **Publication.** The rows of this run are imported and published whatever they show. That
+  is decided here, before the first trial.
+- **What is compared.** `av` on release 0.0.7 against `cold` on the same day (`vs_cold`), 12
+  sessions per arm: descriptive, no claim. The rows of 2026-11-21 (release 0.0.4) and of this
+  run may be shown side by side, each labelled with its release. A difference between the two
+  runs is not a tested effect: they are different days, 12 sessions each.
