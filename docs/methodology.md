@@ -17,13 +17,14 @@ The site's version is `site/methodology/index.html`; this file is the source of 
 The weekly schedule is off for now (2026-11-05); runs are started by hand.
 
 Four legs on Claude Haiku 5.5 (`claude-haiku-5-5`, Anthropic's API) since 2026-11-20, `-k 3` on
-`tallyho-cold`: Claude Code (`cold`), Claude Code on the Scholion framework (`av`,
+`tallyho-cold`: Claude Code (`cold`), Claude Code on the Margincode framework (`av`,
 `agents/oe_agents/claude_code_av.py`), OpenCode (`cold`) and goose (`cold`). Both Claude Code legs
 install the same Claude Code version, read from npm when the run starts. Before 2026-11-20 the
 legs ran on DeepSeek Flash, with Codex CLI in place of goose. The two models are separate series
 (a series includes the model) and are never pooled or compared. On `/tracker` a chart is also
-one harness (`harness.runner`): Scholion's own `scholion-bench` runs of 2026-10-27/28 on Claude
-Haiku 5.5 are drawn apart from the Harbor runs of 2026-11-20. `oe detect` still keys its series
+one harness (`harness.runner`): Margincode's own `scholion-bench` runs on Claude Haiku 5.5 (those
+of 2026-10-27/28, and from November its relay results) are drawn apart from the Harbor runs of
+2026-11-20. `oe detect` still keys its series
 without the runner. The `av` arm,
 its validity rules and the analysis are pre-registered in `docs/PREREG-tracker-av.md`. An `av`
 point on `/tracker` carries `vs_cold`, paired by task against its own run's cold arm, else the
@@ -58,7 +59,7 @@ across tiers. The tiered comparison of DeepSeek Flash and Pro is pre-registered 
 - Acceptance: Wilson 95% interval.
 - Cost per accepted task: spend over accepted sessions, session bootstrap (2000, seed 1).
 - Deltas: paired by task, mean over tasks of arm/control − 1, task-stratified bootstrap (2000,
-  seed 1), truncated sessions skipped. `oe stats --paired` reproduces scholion's published
+  seed 1), truncated sessions skipped. `oe stats --paired` reproduces Margincode's (then Scholion's) published
   Haiku numbers exactly (test `test_paired_report_reproduces_the_published_haiku_numbers`).
 - No significance claim below 30 valid sessions per cell.
 
@@ -73,11 +74,15 @@ Series = (dataset, agent, model, arm). Baseline = the previous four runs of the 
 | `tool_calls_up` | median tool calls > 1.5 × baseline median |
 | `recovered` | previous run flagged, this one inside both thresholds |
 
+Margincode's own relay results (`scholion-bench`, imported with `oe import-scholion`) vary the
+memory from one result to the next (unrelated notes, a wrong note, records reviewed by a model).
+On those runs a flag marks a change of condition between results, not a change of the CLI.
+
 ## Handoff benchmark (phase P3)
 
 Predecessor A runs once per task and is frozen; each channel is a generated single-step Harbor
 task built from that same frozen A, so only the channel differs. Families: relay (curated A, 10
-tasks, so far only Scholion's own runs) and interrupt (a real A cut at a pre-registered turn count;
+tasks, so far only Margincode's own runs) and interrupt (a real A cut at a pre-registered turn count;
 `docs/PREREG-handoff-interrupt.md`).
 
 - **Tasks.** The four `tallyho-cold` tasks and the two of `tallyho-more`, a separate set on the
@@ -95,7 +100,7 @@ tasks, so far only Scholion's own runs) and interrupt (a real A cut at a pre-reg
   nothing; trace adds `/handoff/trace.md` (the trajectory rendered, messages and outputs cut at 4000 characters,
   A's tool calls in full); notes adds `/app/NOTES.md`. The instruction is a fixed two-sentence lead,
   the channel's one sentence saying where its artifact is, and the task's goal. The records
-  channel (A's Scholion records loaded into B's daemon) is not generated until `ClaudeCodeAv` can
+  channel (A's Margincode records loaded into B's daemon) is not generated until `ClaudeCodeAv` can
   seed them.
 - **Leak check.** Markers: the hidden test's file stem, its test function names and its lines of 20
   or more characters, and the fix's added lines of 20 or more characters, all minus anything
