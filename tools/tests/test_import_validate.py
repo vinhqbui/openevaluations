@@ -129,3 +129,13 @@ def test_import_scholion_links_runs_to_the_open_margincode_repository_by_default
     run = json.loads((tmp_path / "runs" / "scholion-2026-11-e4-scale-n500.jsonl").read_text().splitlines()[0])
     assert run["source"] == ("https://github.com/margincode-dev/open-margincode/tree/main/bench/results/"
                              "2026-11-e4-scale/n500")
+
+
+def test_the_handoff_page_names_the_records_channel_margincode(tmp_path):
+    from oe import site
+
+    out = tmp_path / "runs"
+    import_tree(make_results(tmp_path), out)
+    run = json.loads((out / "scholion-2026-10-29-relay-cold-pilot.jsonl").read_text().splitlines()[0])
+    assert run["dataset"]["name"] == "scholion-relay"
+    assert site.RELAY_CHANNELS["av"] == site.RELAY_CHANNELS["records"] == "records (Margincode)"

@@ -11,14 +11,15 @@ from pathlib import Path
 
 from . import REPO, runfile, stats
 
-# How scholion's relay arms map onto the handoff benchmark's channels; Harbor handoff runs
-# (tools/gen/handoff.py, `oe import-harbor --channels`) already name their arms by channel.
+# How the relay arms of Margincode's own harness (scholion-bench) map onto the handoff benchmark's
+# channels; Harbor handoff runs (tools/gen/handoff.py, `oe import-harbor --channels`) already name
+# their arms by channel.
 RELAY_CHANNELS = {
     "cold": "repo-only",
     "baseline": "git-log",
     "notes": "notes",
-    "av": "records (Scholion)",
-    "records": "records (Scholion)",
+    "av": "records (Margincode)",
+    "records": "records (Margincode)",
 }
 HANDOFF_FAMILIES = {"scholion-relay": "relay", "handoff-relay": "relay", "handoff-interrupt": "interrupt",
                     "handoff-xv-sonnet": "xv-sonnet", "handoff-xv-flash": "xv-flash"}

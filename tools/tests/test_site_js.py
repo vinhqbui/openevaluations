@@ -54,3 +54,20 @@ def test_an_av_row_names_its_margincode_release_and_a_cold_row_names_none():
 def test_a_chart_lists_the_releases_of_its_points_once_each_in_order():
     pts = '[{av_release: "0.0.2"}, {av_release: "0.0.2"}, {av_release: "0.0.4"}, {}]'
     assert oe_js(f"[OE.releases({pts}), OE.releases([{{}}])]") == ["Margincode 0.0.2, 0.0.4", ""]
+
+
+def test_a_run_source_names_its_margincode_result_under_either_repository_name():
+    srcs = json.dumps([
+        "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/deepseek/m0-cold",
+        "https://github.com/vinhqbui/scholion/tree/main/bench/results/2026-10-29-relay-lean",
+        "https://github.com/vinhqbui/openevaluations/actions/runs/1",
+        None,
+    ])
+    assert oe_js(f"{srcs}.map(OE.resultDir)") == ["2026-11-14-m0", "2026-10-29-relay-lean", None, None]
+
+
+def test_an_arm_is_looked_up_by_run_id_and_compared_by_cost_per_accepted():
+    runs = json.dumps([{"id": "a", "arms": {"av": {"cost_per_accepted": 0.0143}, "notes": {"cost_per_accepted": 0.0237}}}])
+    assert oe_js(f"[OE.arm({runs}, 'a', 'av').cost_per_accepted, OE.arm({runs}, 'a', 'cold'), OE.arm({runs}, 'b', 'av')]") == \
+        [0.0143, None, None]
+    assert oe_js("[OE.delta(OE.ratio(0.0143, 0.0237)), OE.ratio(null, 1), OE.ratio(1, 0)]") == ["−39.7%", None, None]
