@@ -9,6 +9,7 @@ Open, longitudinal evaluations of coding-agent CLIs, published at **https://open
   starts from the same frozen A: repo only, A's trace, A's `NOTES.md`, or A's structured records
   (via [Margincode](https://github.com/margincode-dev/open-margincode), called Scholion until
   2026-11-12). Only the channel differs.
+  It is the first of five questions of one method, [Context between agents](https://openevaluations.si/method/context/).
 - **Ledger.** What a merged, reviewed feature cost when Margincode Cloud worked its own backlog, and
   how often a human stepped in, week by week ([`docs/PREREG-ledger.md`](docs/PREREG-ledger.md)).
   Reported, never claimed, and not a tracker series.

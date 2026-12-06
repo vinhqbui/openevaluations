@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context between agents · openevaluations</title>
+<meta name="description" content="One method for context between coding agents: agent A stops, agent B continues from the same frozen A, only the channel differs, hidden tests decide. Five questions, any memory tool as a channel.">
+<link rel="canonical" href="https://openevaluations.si/method/context/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="brand" href="/"><b>o</b> openevaluations</a>
+  <nav><a href="/tracker/">Tracker</a><a href="/method/context/">Context</a><a href="/handoff/">Handoff</a><a href="/datasets/">Datasets</a><a href="/runs/">Runs</a><a href="/methodology/">Methodology</a><a href="https://open.margincode.dev/">Margincode</a><a href="https://github.com/vinhqbui/openevaluations">GitHub</a></nav>
+</div></div>
+<main class="wrap">
+<header class="page">
+  <h1>Context <em>between agents</em></h1>
+  <p class="lede">When one coding agent stops and another carries on, does what the first one learned arrive, stay small, and stay right? One method, five questions, and any memory tool can be run through it.</p>
+</header>
+
+<section>
+  <h2>The frame</h2>
+  <p>A predecessor, <b>A</b>, works on a task and stops. A successor, <b>B</b>, continues from the same frozen A. Only the <b>channel</b> differs: what B is given of A's knowledge. The task's hidden tests decide whether B's work is accepted. Each question below keeps this frame and changes one thing.</p>
+  <div class="cards">
+    <div class="card"><h3>repo-only</h3><p>A's working tree and nothing else. The control.</p></div>
+    <div class="card"><h3>trace</h3><p>The tree plus A's whole session as a transcript.</p></div>
+    <div class="card"><h3>notes</h3><p>The tree plus the <code>NOTES.md</code> A kept as it went.</p></div>
+    <div class="card"><h3>records</h3><p>The tree plus A's decisions and dead ends as records anchored to code, delivered by <a href="https://open.margincode.dev/">Margincode</a>.</p></div>
+  </div>
+  <p class="muted small">The exact files and instructions per channel are on <a href="/handoff/">the handoff benchmark page</a>. In Margincode's own runs the arms are named <code>cold</code>, <code>notes</code> and <code>av</code>; here they are repo-only, notes and records.</p>
+</section>
+
+<section>
+  <h2>Five questions</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">#</th><th scope="col">Question</th><th scope="col">What varies</th><th scope="col">Runs</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><a href="#arrival">Arrival</a>: does what A learned reach B?</td><td>The channel</td><td>Margincode's relay runs, below</td></tr>
+      <tr><td>2</td><td><a href="#scale">Scale</a>: does it hold as memory grows?</td><td>Unrelated notes stored beside the lessons</td><td>Margincode's runs, below</td></tr>
+      <tr><td>3</td><td><a href="#correction">Correction</a>: does a wrong note mislead B, and can B get past it?</td><td>A true lesson, a wrong one, and a guard</td><td>Margincode's runs, below</td></tr>
+      <tr><td>4</td><td><a href="#interruption">Interruption</a>: A is cut off mid-task with no chance to wrap up.</td><td>The channel, A cut at a fixed turn</td><td>pre-registered on 2026-11-02, not run yet</td></tr>
+      <tr><td>5</td><td><a href="#vendor">Change of vendor</a>: A is one vendor's model, B another's.</td><td>The channel, per direction, never pooled</td><td>pre-registered on 2026-11-10, not run yet</td></tr>
+    </tbody>
+  </table></div>
+  <div class="honest small">Every run shown so far was run by Margincode's makers on their own harness (<code>scholion-bench</code>), Claude Code as B, and imported unchanged. Each table is one model; rows of different models are never compared. Accepted: the hidden tests pass after B's session. Costs come from the run files, with their source under each table. Where the control ran as a run of its own, this site has no paired delta for it yet, and the delta columns show –. No significance claim below 30 sessions in a cell.</div>
+
+  <h3 id="arrival">1. Arrival</h3>
+  <p>Does what A learned reach B? What varies: the channel. This is <a href="/handoff/">the handoff benchmark</a>. So far only its relay family has run: A is curated, ten lessons of which one is what B's task needs and the rest are noise.</p>
+  <div id="q-arrival" aria-live="polite"></div>
+  <p class="small muted">Two earlier relay runs are on the handoff page: <code>scholion-2026-10-28-relay</code> (a git log arm, no control) and <code>scholion-2026-10-29-relay-cold-pilot</code> (the control alone, a pilot).</p>
+
+  <h3 id="scale">2. Scale</h3>
+  <p>Does it hold as memory grows? What varies: the number of unrelated notes stored beside the lessons, 0, 50 or 500 (<code>n0</code>, <code>n50</code>, <code>n500</code> in the run ids). The control ran once for every N.</p>
+  <div id="q-scale" aria-live="polite"></div>
+
+  <h3 id="correction">3. Correction</h3>
+  <p>Does a wrong or stale note mislead B, and can B get past it? What varies: whether memory holds a confidently wrong note, and Margincode's build (before and after an agent could correct a record). A guard runs the correcting build on tasks whose notes are true, to check that true lessons still help. Reported beside the usual columns: accepted with the wrong note present, and the guard's count.</p>
+  <div class="honest" id="both-ways" aria-live="polite"></div>
+  <div id="q-correction" aria-live="polite"></div>
+  <p class="small muted">Margincode's result <code>2026-11-13-standing-and-dreams</code> (wrong notes stored as records of reverted work, and records a model reviewed before B starts) varies the memory, not the channel, so it is not placed under a question. It is on <a href="/handoff/">the handoff page</a>.</p>
+
+  <h3 id="interruption">4. Interruption</h3>
+  <p>A is cut off mid-task with no chance to wrap up. What varies: the channel, with A cut at a fixed turn; B is paired by task against repo-only. <b>Pre-registered on 2026-11-02, not run yet</b> (<a href="https://github.com/vinhqbui/openevaluations/blob/main/docs/PREREG-handoff-interrupt.md">pre-registration</a>). It names Margincode's release 0.0.2 (then called Scholion), so an amendment comes before it runs.</p>
+
+  <h3 id="vendor">5. Change of vendor</h3>
+  <p>A is one vendor's model, B another's. What varies: the channel, in each direction, and the two directions are never pooled. <b>Pre-registered on 2026-11-10, not run yet</b> (<a href="https://github.com/vinhqbui/openevaluations/blob/main/docs/PREREG-handoff-xvendor.md">pre-registration</a>). A first attempt stopped before any B: no A was left with the task half done, so no successor ran (<a href="https://github.com/vinhqbui/openevaluations/blob/main/docs/results/2026-11-10-handoff-xvendor.md">report</a>). Like question 4, it names release 0.0.2 and needs an amendment first.</p>
+</section>
+
+<section>
+  <h2>What is reported, for every cell</h2>
+  <ul>
+    <li>Accepted out of valid sessions, with a Wilson 95% interval.</li>
+    <li>Cost per accepted task, with where the cost came from.</li>
+    <li>Median turns.</li>
+    <li>Paired by task against the control: the change in cost and in turns per session, with a task-stratified bootstrap interval (<a href="/methodology/#statistics">statistics</a>).</li>
+    <li>For question 3: accepted with the wrong note present, and the guard's count.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Rules</h2>
+  <p>These are the site's rules, from <a href="/methodology/">the methodology</a>; it is the reference where wording differs.</p>
+  <ul>
+    <li>No significance claim below 30 valid sessions per cell (<a href="/methodology/#statistics">statistics</a>).</li>
+    <li>Paid comparisons are pre-registered: question, arms, model, budget and decision rule are written first, and anything added afterwards is labelled exploratory (<a href="/methodology/#statistics">statistics</a>). Each row in the tables above says whether its run was pre-registered.</li>
+    <li>A leak check: no artifact given to B may contain a marker of the hidden tests (<a href="/methodology/#handoff">handoff benchmark</a>).</li>
+    <li>Every generated task scores 0 with an agent that does nothing and 1 with the reference fix (<a href="/methodology/#handoff">handoff benchmark</a>).</li>
+  </ul>
+  <p class="small muted">The last two are checks of this site's Harbor tasks. Margincode's runs, shown here, were run on its own harness under its own pre-registrations; on one task of <code>2026-11-wrong-lesson</code> some sessions could read the grading test, which its write-up reports.</p>
+</section>
+
+<section>
+  <h2>Adding a memory tool</h2>
+  <p>A new tool joins as a new channel name, with an adapter that turns the frozen A into what that tool would give B. Today a frozen A is one directory written by <code>oe freeze</code>: A's working tree as a patch, its transcript, its <code>NOTES.md</code>, its Margincode records, and an <code>a.json</code> that pins the sha256 of each. <code>tools/gen/handoff.py</code> builds one Harbor task per channel from it. Every image gets the same patch; a channel adds its files and one sentence of B's instruction saying where they are. A tool that reaches B through its own process, as Margincode does, also needs a Harbor agent that loads A's material before B starts and then removes it, as <code>oe_agents.handoff_b</code> does for records. What an adapter adds must pass the leak check, which today covers the patch, the notes, the transcript and the records. There is no plug-in interface yet: a channel is a pull request to the generator and to the channel list in <code>tools/oe/handoff.py</code>, and a tool that keeps its memory outside those files needs <code>oe freeze</code> to save it first.</p>
+</section>
+
+<section>
+  <h2>Monitoring</h2>
+  <p>Two series are planned. One: a small fixed set of these cells, run on each Margincode release. Two: weekly figures from Margincode Cloud on how well the context it sent matched the work that followed. Neither exists yet. When they do, they will be reported, never claimed.</p>
+</section>
+</main>
+<footer><div class="wrap">Data: <a href="/data/handoff.json">handoff.json</a> · Code Apache-2.0, data CC BY 4.0 · <a href="/ledger/">Ledger</a> · <a href="https://open.margincode.dev/">Margincode</a></div></footer>
+<script src="/js/oe.js"></script>
+<script>
+OE.nav("/method/context/");
+// The runs that answer each question, as [condition, run id, arm]; every number is read from handoff.json.
+var MC = "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/";
+var QUESTIONS = {
+  arrival: [
+    { title: "Lessons passed on to B", dir: "2026-10-29-relay-lean",
+      text: "A hand-kept NOTES.md did as well as the records, so this measures the lessons, not Margincode.",
+      rows: [["no lessons (control)", "scholion-2026-10-29-relay-lean", "cold"],
+             ["lessons in a NOTES.md", "scholion-2026-10-29-relay-lean", "notes"],
+             ["lessons as Margincode records", "scholion-2026-10-29-relay-lean", "av"]] },
+    { title: "The same relay on the rebuilt benchmark image", dir: "2026-10-31-relay-image",
+      text: "A pre-registered rerun of the run above.",
+      rows: [["no lessons (control)", "scholion-2026-10-31-relay-image", "cold"],
+             ["lessons in a NOTES.md", "scholion-2026-10-31-relay-image", "notes"],
+             ["lessons as Margincode records", "scholion-2026-10-31-relay-image", "av"]] }
+  ],
+  scale: [
+    { title: "Unrelated notes beside the lessons", dir: "2026-11-e4-scale",
+      text: "Cache reads are cheap on DeepSeek, so dollars understate the difference in context read.",
+      rows: [["no lessons (control)", "scholion-2026-11-e4-scale-cold", "cold"],
+             ["N = 0, NOTES.md", "scholion-2026-11-e4-scale-n0", "notes"],
+             ["N = 0, records", "scholion-2026-11-e4-scale-n0", "av"],
+             ["N = 50, NOTES.md", "scholion-2026-11-e4-scale-n50", "notes"],
+             ["N = 50, records", "scholion-2026-11-e4-scale-n50", "av"],
+             ["N = 500, NOTES.md", "scholion-2026-11-e4-scale-n500", "notes"],
+             ["N = 500, records", "scholion-2026-11-e4-scale-n500", "av"]] }
+  ],
+  correction: [
+    { title: "A wrong note on three tasks", dir: "2026-11-14-m0",
+      text: "The control has no note, so here a note can only hurt. The guard is the correcting build on ten tasks whose notes are true.",
+      rows: [["no note (control)", "scholion-2026-11-14-m0-m0-cold", "cold"],
+             ["wrong note in a NOTES.md", "scholion-2026-11-14-m0-m0-wrong", "notes"],
+             ["wrong note as a record, build before", "scholion-2026-11-14-m0-m0-av-before", "av"],
+             ["wrong note as a record, correcting build", "scholion-2026-11-14-m0-m0-wrong", "av"],
+             ["guard: true notes, correcting build", "scholion-2026-11-14-m0-m0-guard", "av"]] },
+    { title: "The same wrong notes on a second model", dir: "2026-11-14-m0",
+      text: "Only the pair of builds ran on this model: no control, no NOTES.md and no guard.",
+      rows: [["wrong note as a record, build before", "scholion-2026-11-14-m0-m0s-av-before", "av"],
+             ["wrong note as a record, correcting build", "scholion-2026-11-14-m0-m0s-phase0", "av"]] },
+    { title: "The same wrong notes, first commands on DeepSeek Flash", dir: "2026-11-14-m0",
+      text: "Two commands run before the result moved to Claude Haiku 5.5; its write-up describes them only.",
+      rows: [["no note (control)", "scholion-2026-11-14-m0-deepseek-m0-cold", "cold"],
+             ["wrong note as a record, build before", "scholion-2026-11-14-m0-deepseek-m0-av-before", "av"]] },
+    { title: "A wrong note on five tasks, first run", dir: "2026-11-wrong-lesson",
+      text: "By the pre-registered rule neither memory was shown to hurt. Found afterwards: on one task the records failed every session while the other arms passed every one, and on another task some sessions could read the grading test, so that task says nothing about the note.",
+      rows: [["no note (control)", "scholion-2026-11-wrong-lesson-cold", "cold"],
+             ["wrong note in a NOTES.md", "scholion-2026-11-wrong-lesson-wrong", "notes"],
+             ["wrong note as a record", "scholion-2026-11-wrong-lesson-wrong", "av"]] },
+    { title: "A wrong note on one task, on two builds", dir: "2026-11-wrong-lesson-3", also: "2026-11-wrong-lesson-2",
+      text: "Two runs two hours apart: the second on the build before an agent could correct a record, the third on the correcting build.",
+      rows: [["second run: no note (control)", "scholion-2026-11-wrong-lesson-2-qs-cold", "cold"],
+             ["second run: NOTES.md", "scholion-2026-11-wrong-lesson-2-qs-wrong", "notes"],
+             ["second run: record, build before", "scholion-2026-11-wrong-lesson-2-qs-wrong", "av"],
+             ["third run: no note (control)", "scholion-2026-11-wrong-lesson-3-s2-cold", "cold"],
+             ["third run: NOTES.md", "scholion-2026-11-wrong-lesson-3-s2-wrong", "notes"],
+             ["third run: record, correcting build", "scholion-2026-11-wrong-lesson-3-s2-wrong", "av"]] }
+  ]
+};
+// Question 3 both ways, one line each: the same wrong-note test, once in Margincode's favour and once against it.
+var BOTH_WAYS = [
+  { side: "In Margincode's favour", run: "scholion-2026-11-14-m0-m0-wrong", dir: "2026-11-14-m0",
+    text: "Three tasks, a wrong note each, on the build where an agent can correct a record. The record was accepted more often and cost less per accepted task than the same note in a notes file." },
+  { side: "Against Margincode", run: "scholion-2026-11-wrong-lesson-3-s2-wrong", dir: "2026-11-wrong-lesson-3",
+    text: "One task with a wrong note, on the correcting build. The record was accepted less often and cost more per accepted task than the same note in a notes file." }
+];
+function accepted(c) { return c ? c.accepted + "/" + c.n + " accepted" : "–"; }
+function perAccepted(c) { return c ? OE.usd(c.cost_per_accepted) + " per accepted task" : "–"; }
+function delta(c, k) { var v = c && c.vs_repo_only && c.vs_repo_only[k]; return v ? OE.delta(v[0]) + " " + OE.ci(v[1], v[2], OE.delta) : "–"; }
+function uniq(xs) { var out = []; xs.forEach(function (x) { if (x != null && out.indexOf(x) < 0) out.push(x); }); return out; }
+function costNote(cells) {
+  var est = cells.filter(function (c) { return c.cost_estimated; }).length;
+  if (!est) return "Costs as Claude Code reported them.";
+  return est === cells.length ? "Costs estimated from token counts at the harness's prices." : "Some costs estimated from token counts, the rest as Claude Code reported them.";
+}
+function render(box, t, data) {
+  var rows = t.rows.map(function (x) { var f = OE.cell(data.runs, x[1], x[2]); return { label: x[0], id: x[1], run: f && f.run, c: f && f.cell }; });
+  var runs = rows.filter(function (x) { return x.run; }).map(function (x) { return x.run; });
+  box.appendChild(OE.el("h4", null, t.title));
+  var meta = OE.el("p", { class: "small muted" });
+  if (runs.length) meta.appendChild(document.createTextNode(uniq(runs.map(function (r) { return r.model.name; })).join(", ") + " · " +
+    runs[0].successor.name + " " + uniq(runs.map(function (r) { return r.successor.version && OE.version(r.successor.version); })).join(", ") + " · " + runs[0].runner + " · "));
+  meta.appendChild(OE.el("a", { href: MC + t.dir }, "the result's write-up"));
+  if (t.also) { meta.appendChild(document.createTextNode(" · ")); meta.appendChild(OE.el("a", { href: MC + t.also }, "the second run's write-up")); }
+  box.appendChild(meta);
+  box.appendChild(OE.table([
+    { label: "condition", value: function (x) { return x.label; } },
+    { label: "channel", value: function (x) { return x.c ? x.c.channel : "–"; } },
+    { label: "accepted", num: true, value: function (x) { return x.c ? x.c.accepted + "/" + x.c.n : "–"; } },
+    { label: "Wilson 95%", num: true, value: function (x) { return x.c ? OE.ci(x.c.wilson[0], x.c.wilson[1], OE.pct) : "–"; } },
+    { label: "cost/accepted", num: true, value: function (x) { return x.c ? OE.usd(x.c.cost_per_accepted) : "–"; } },
+    { label: "median turns", num: true, value: function (x) { return x.c ? OE.num(x.c.median_turns) : "–"; } },
+    { label: "Δ cost per session", num: true, value: function (x) { return delta(x.c, "cost"); } },
+    { label: "Δ turns per session", num: true, value: function (x) { return delta(x.c, "turns"); } },
+    { label: "run", value: function (x) {
+      var s = OE.el("span");
+      s.appendChild(OE.el("a", { href: "/data/runs/" + x.id + ".jsonl" }, x.id));
+      if (x.run) s.appendChild(document.createTextNode(x.run.prereg ? " · pre-registered" : " · not pre-registered"));
+      return s;
+    } }
+  ], rows));
+  box.appendChild(OE.el("p", { class: "small" }, t.text + " " + costNote(rows.filter(function (x) { return x.c; }).map(function (x) { return x.c; }))));
+}
+OE.load("handoff").then(function (data) {
+  Object.keys(QUESTIONS).forEach(function (q) {
+    var box = document.getElementById("q-" + q);
+    QUESTIONS[q].forEach(function (t) { render(box, t, data); });
+  });
+  var both = document.getElementById("both-ways");
+  BOTH_WAYS.forEach(function (w) {
+    var rec = OE.cell(data.runs, w.run, "av"), notes = OE.cell(data.runs, w.run, "notes");
+    var p = OE.el("p", { class: "small" });
+    p.appendChild(OE.el("b", null, w.side + ". "));
+    p.appendChild(document.createTextNode(w.text + " As a record: " + accepted(rec && rec.cell) + ", " + perAccepted(rec && rec.cell) +
+      ". In a NOTES.md: " + accepted(notes && notes.cell) + ", " + perAccepted(notes && notes.cell) + ". " + (rec ? rec.run.model.name : "") + ", "));
+    p.appendChild(OE.el("a", { href: "/data/runs/" + w.run + ".jsonl" }, w.run));
+    p.appendChild(document.createTextNode(" ("));
+    p.appendChild(OE.el("a", { href: MC + w.dir }, "write-up"));
+    p.appendChild(document.createTextNode(")."));
+    both.appendChild(p);
+  });
+});
+</script>
+</body>
+</html>

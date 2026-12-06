@@ -46,7 +46,8 @@ Status: early. The data so far is the results Margincode (called Scholion until 
 ## Pages
 
 - Tracker: https://openevaluations.si/tracker/
-- Handoff benchmark: https://openevaluations.si/handoff/
+- Context between agents (one method: agent A stops, agent B continues from the same frozen A, only the channel differs, hidden tests decide; five questions: arrival, scale, correction, interruption, change of vendor; the last two pre-registered and not run yet; Margincode's runs shown under the first three, including those against it; how another memory tool joins as a channel): https://openevaluations.si/method/context/
+- Handoff benchmark (question 1 of Context between agents, with every handoff run): https://openevaluations.si/handoff/
 - Datasets: https://openevaluations.si/datasets/
 - Runs: https://openevaluations.si/runs/
 - Methodology: https://openevaluations.si/methodology/

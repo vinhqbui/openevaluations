@@ -15,7 +15,7 @@
 <body>
 <div class="nav"><div class="wrap">
   <a class="brand" href="/"><b>o</b> openevaluations</a>
-  <nav><a href="/tracker/">Tracker</a><a href="/handoff/">Handoff</a><a href="/datasets/">Datasets</a><a href="/runs/">Runs</a><a href="/methodology/">Methodology</a><a href="https://open.margincode.dev/">Margincode</a><a href="https://github.com/vinhqbui/openevaluations">GitHub</a></nav>
+  <nav><a href="/tracker/">Tracker</a><a href="/method/context/">Context</a><a href="/handoff/">Handoff</a><a href="/datasets/">Datasets</a><a href="/runs/">Runs</a><a href="/methodology/">Methodology</a><a href="https://open.margincode.dev/">Margincode</a><a href="https://github.com/vinhqbui/openevaluations">GitHub</a></nav>
 </div></div>
 <main class="wrap" style="max-width:860px">
 <header class="page">
@@ -54,7 +54,7 @@
 <h2 id="schema">Results format: oe/1</h2>
 <p>A run is a JSON Lines file. Line 1 is the run: dataset and revision, agent name and version, model, arm, harness versions, machine, budget, pre-registration and flags. Every following line is one session. Schemas: <a href="/data/schema/run.schema.json">run.schema.json</a>, <a href="/data/schema/session.schema.json">session.schema.json</a>. A run on a private task set publishes only its run line and an aggregate. Its sessions and task names stay private.</p>
 
-<h2>Statistics</h2>
+<h2 id="statistics">Statistics</h2>
 <ul>
   <li><b>Acceptance</b> is reported with a Wilson 95% interval.</li>
   <li><b>Cost per accepted task</b> is total spend over accepted sessions, with a session bootstrap.</li>
@@ -67,7 +67,7 @@
 <p>Each run is compared with the four before it in the same series, meaning the same dataset, agent, model and arm. A run is flagged <b>degraded</b> when its Wilson upper bound is more than 15 points under the baseline acceptance rate. It is flagged <b>tool calls up</b> when its median tool calls exceed 1.5× the baseline's. A flagged series that comes back inside both thresholds is marked <b>recovered</b>. Fewer than 12 valid sessions gives <b>low n</b> and no other flag.</p>
 
 <h2 id="handoff">Handoff benchmark</h2>
-<p>Agent A works on a task and stops; agent B takes over. In the interrupt family, A runs once per task (an invalid A is re-run once, then the task is dropped) and is frozen: its working tree as a patch, its transcript, its <code>NOTES.md</code> and its Margincode records, with the sha256 of each, which the generator checks, so an edit to a frozen file is caught. Each channel is then generated as its own task from that one A. Every image holds the same tree, A's changes applied and uncommitted. repo-only adds nothing, trace adds the transcript and notes adds the notes file. Before any successor runs, a leak check looks for markers of the hidden tests (the test file's name, its test names and every line of 20 or more characters not already in the base tree) in every artifact, a person reads each frozen A's notes and trace, and each generated task must score 0 with an agent that does nothing (A had not already solved it) and 1 with the reference fix applied after A's work is reset. Successors are paired by task against repo-only. The interrupt family's rules are pre-registered in <a href="https://github.com/vinhqbui/openevaluations/blob/main/docs/PREREG-handoff-interrupt.md">PREREG-handoff-interrupt.md</a>.</p>
+<p>Agent A works on a task and stops; agent B takes over. In the interrupt family, A runs once per task (an invalid A is re-run once, then the task is dropped) and is frozen: its working tree as a patch, its transcript, its <code>NOTES.md</code> and its Margincode records, with the sha256 of each, which the generator checks, so an edit to a frozen file is caught. Each channel is then generated as its own task from that one A. Every image holds the same tree, A's changes applied and uncommitted. repo-only adds nothing, trace adds the transcript and notes adds the notes file. Before any successor runs, a leak check looks for markers of the hidden tests (the test file's name, its test names and every line of 20 or more characters not already in the base tree) in every artifact, a person reads each frozen A's notes and trace, and each generated task must score 0 with an agent that does nothing (A had not already solved it) and 1 with the reference fix applied after A's work is reset. Successors are paired by task against repo-only. The interrupt family's rules are pre-registered in <a href="https://github.com/vinhqbui/openevaluations/blob/main/docs/PREREG-handoff-interrupt.md">PREREG-handoff-interrupt.md</a>. The handoff benchmark is the first of five questions in one method, <a href="/method/context/">Context between agents</a>.</p>
 
 <h2>Threats to validity</h2>
 <ul>

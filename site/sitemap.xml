@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://openevaluations.si/</loc></url>
   <url><loc>https://openevaluations.si/tracker/</loc></url>
+  <url><loc>https://openevaluations.si/method/context/</loc></url>
   <url><loc>https://openevaluations.si/handoff/</loc></url>
   <url><loc>https://openevaluations.si/datasets/</loc></url>
   <url><loc>https://openevaluations.si/runs/</loc></url>
