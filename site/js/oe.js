@@ -44,6 +44,14 @@
     return null;
   };
   OE.ratio = function (a, b) { return a == null || b == null || !b ? null : a / b - 1; };
+  // One cell of handoff.json with its run: {run, cell}, or null when the run or the arm is not there.
+  OE.cell = function (runs, id, arm) {
+    for (var i = 0; i < runs.length; i++) {
+      if (runs[i].run_id !== id) continue;
+      for (var j = 0; j < runs[i].cells.length; j++) if (runs[i].cells[j].arm === arm) return { run: runs[i], cell: runs[i].cells[j] };
+    }
+    return null;
+  };
 
   // Items grouped by model: [{model, items}], the model with the most recent run first.
   OE.byModel = function (items, model, date) {

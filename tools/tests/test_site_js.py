@@ -71,3 +71,11 @@ def test_an_arm_is_looked_up_by_run_id_and_compared_by_cost_per_accepted():
     assert oe_js(f"[OE.arm({runs}, 'a', 'av').cost_per_accepted, OE.arm({runs}, 'a', 'cold'), OE.arm({runs}, 'b', 'av')]") == \
         [0.0143, None, None]
     assert oe_js("[OE.delta(OE.ratio(0.0143, 0.0237)), OE.ratio(null, 1), OE.ratio(1, 0)]") == ["−39.7%", None, None]
+
+
+def test_a_handoff_cell_is_looked_up_by_run_id_and_arm_with_its_run():
+    runs = json.dumps([{"run_id": "a", "model": {"name": "m"}, "cells": [{"arm": "cold", "channel": "repo-only", "accepted": 3},
+                                                                       {"arm": "av", "channel": "records (Margincode)", "accepted": 2}]}])
+    assert oe_js(f"(function (c) {{ return [c.run.model.name, c.cell.channel, c.cell.accepted]; }})(OE.cell({runs}, 'a', 'av'))") == \
+        ["m", "records (Margincode)", 2]
+    assert oe_js(f"[OE.cell({runs}, 'a', 'notes'), OE.cell({runs}, 'b', 'av')]") == [None, None]
