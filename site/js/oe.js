@@ -32,6 +32,19 @@
     return seen.length ? "Margincode " + seen.join(", ") : "";
   };
 
+  // The Margincode result a scholion-bench run was imported from: "2026-11-14-m0" for
+  // .../bench/results/2026-11-14-m0/deepseek/m0-cold (both the old and the new repository).
+  OE.resultDir = function (source) {
+    var m = /\/bench\/results\/([^\/]+)/.exec(source || "");
+    return m ? m[1] : null;
+  };
+  // One arm's summary from runs.json's list, or null when the run or the arm is not there.
+  OE.arm = function (runs, id, arm) {
+    for (var i = 0; i < runs.length; i++) if (runs[i].id === id) return runs[i].arms[arm] || null;
+    return null;
+  };
+  OE.ratio = function (a, b) { return a == null || b == null || !b ? null : a / b - 1; };
+
   // Items grouped by model: [{model, items}], the model with the most recent run first.
   OE.byModel = function (items, model, date) {
     var groups = {}, order = [];

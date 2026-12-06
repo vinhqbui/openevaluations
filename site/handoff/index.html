@@ -29,15 +29,15 @@
     <div class="card"><h3>repo-only</h3><p>A's working tree and nothing else. This is the control.</p></div>
     <div class="card"><h3>trace</h3><p>The tree plus A's whole session as a transcript file, <code>/handoff/trace.md</code>: its messages, every tool call in full and the tool output, messages and tool output cut at 4,000 characters.</p></div>
     <div class="card"><h3>notes</h3><p>The tree plus the <code>NOTES.md</code> A was asked to keep as it went, at the repository root.</p></div>
-    <div class="card"><h3>records</h3><p>The tree plus A's decisions and dead ends as structured records anchored to code, delivered by the hooks of <a href="https://open.margincode.dev/">Scholion</a> (called Margincode since 2026-11-12). Not yet on Harbor: B's daemon has to start from A's records.</p></div>
+    <div class="card"><h3>records</h3><p>The tree plus A's decisions and dead ends as structured records anchored to code, delivered by the hooks of <a href="https://open.margincode.dev/">Margincode</a> (called Scholion until 2026-11-12). Not yet on Harbor: B's daemon has to start from A's records.</p></div>
   </div>
   <p class="muted">B's instruction is the task after a fixed two-sentence lead saying another agent was stopped partway and its changes are uncommitted in the tree, and for trace and notes one more sentence saying where the artifact is. Nothing else differs between channels.</p>
-  <p class="muted">Two families. In <b>interrupt</b> tasks, a real A (Claude Code on Scholion, so one run leaves all four artifacts) is cut at a pre-registered six turns, frozen once, and checked: it must have changed code and left notes and records, must not have solved the task already, and no artifact may contain a marker of the hidden tests: the test file's name, its test names or any line of 20 or more characters not already in the base tree. A person also reads each frozen A's notes and trace before any successor runs (<a href="https://github.com/vinhqbui/openevaluations/blob/main/docs/PREREG-handoff-interrupt.md">pre-registration</a>). In <b>relay</b> tasks, A is curated: ten lessons, of which one is what B's task needs and nine are noise. Following the <a href="https://arxiv.org/abs/2606.02875">Handoff Debt</a> protocol, we report acceptance, cost per accepted task, LLM calls, prompt tokens and, where a task defines them, repeated dead ends.</p>
+  <p class="muted">Two families. In <b>interrupt</b> tasks, a real A (Claude Code on Margincode, so one run leaves all four artifacts) is cut at a pre-registered six turns, frozen once, and checked: it must have changed code and left notes and records, must not have solved the task already, and no artifact may contain a marker of the hidden tests: the test file's name, its test names or any line of 20 or more characters not already in the base tree. A person also reads each frozen A's notes and trace before any successor runs (<a href="https://github.com/vinhqbui/openevaluations/blob/main/docs/PREREG-handoff-interrupt.md">pre-registration</a>). In <b>relay</b> tasks, A is curated: ten lessons, of which one is what B's task needs and nine are noise. Following the <a href="https://arxiv.org/abs/2606.02875">Handoff Debt</a> protocol, we report acceptance, cost per accepted task, LLM calls, prompt tokens and, where a task defines them, repeated dead ends.</p>
 </section>
 
 <section>
   <h2>Results so far</h2>
-  <div class="honest small">These are relay-family runs recorded by Scholion's own harness, with Claude Code on DeepSeek Flash. The Harbor version of the benchmark, which adds the interrupt family, the trace channel and a second successor agent, has not run yet. Deltas are per session, paired by task against <b>repo-only</b>, with task-stratified 95% bootstrap intervals. Cost per accepted task differs more than cost per session because repo-only sessions fail more often. At 30 sessions per cell, no significance is claimed.</div>
+  <div class="honest small">These are relay-family runs recorded by Margincode's own benchmark harness (<code>scholion-bench</code>), with Claude Code on DeepSeek Flash and, from November, on Claude Haiku 5.5 and Sonnet 5.5; each table names its model, and rows of different models are never compared. They are grouped by the result they belong to, with a link to its write-up. Since November most results vary the memory itself: unrelated notes added, a note that is wrong, or records a model reviewed first; a result often splits its cells over several runs, and a run is then shown alone. The Harbor version of the benchmark, which adds the interrupt family, the trace channel and a second successor agent, has not run yet. Deltas are per session, paired by task against <b>repo-only</b> in the same run, with task-stratified 95% bootstrap intervals. Cost per accepted task differs more than cost per session because repo-only sessions fail more often. No significance is claimed below 30 sessions per cell. A summary of these results is on <a href="/#margincode">the home page</a>.</div>
   <div id="runs" aria-live="polite"></div>
 </section>
 </main>
@@ -45,10 +45,39 @@
 <script src="/js/oe.js"></script>
 <script>
 OE.nav("/handoff/");
+// What each Margincode result varies; its numbers are in the tables, read from handoff.json.
+var MC = "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/";
+var RESULTS = {
+  "2026-10-28-relay": "The first relay run: git log, NOTES.md and records (av on hooks and MCP); no repo-only arm.",
+  "2026-10-29-relay-cold-pilot": "A repo-only pilot; sessions skipped for budget are not counted.",
+  "2026-10-29-relay-lean": "All three channels against repo-only, av on hooks only.",
+  "2026-10-31-relay-image": "A pre-registered rerun of the relay on the rebuilt benchmark image.",
+  "2026-11-e4-scale": "The relay with 0, 50 or 500 unrelated notes added to the memory (n0, n50, n500); repo-only ran once for every N. Pre-registered.",
+  "2026-11-wrong-lesson": "One note per task is confidently wrong, five tasks. On one task some sessions could read the grading test, so that task says nothing about the note. Pre-registered.",
+  "2026-11-wrong-lesson-2": "One task with a wrong note, the agent isolated, on the build before records could be corrected. Pre-registered.",
+  "2026-11-wrong-lesson-3": "The same task on the build where an agent can correct a record. Pre-registered.",
+  "2026-11-14-m0": "Three tasks with a wrong note. m0-av-before: the build before records could be corrected; m0-wrong: the NOTES.md arm and the correcting build; m0-guard: that build on ten tasks whose notes are true; m0s-: the pair on Sonnet 5.5; deepseek-: two commands on DeepSeek Flash before the run moved to Haiku, described only. Pre-registered, with amendments.",
+  "2026-11-13-standing-and-dreams": "Memory quality. m1-p0 and m1-p1: the wrong notes seeded as records of reverted work, on two builds. m2-: raw records against records a model reviewed first (dreamed): stage B, the revised dream text, five held-out tasks (-ho) and the M0 tasks (-m0c). Pre-registered, with amendments."
+};
 OE.load("handoff").then(function (data) {
-  var box = document.getElementById("runs");
+  var box = document.getElementById("runs"), groups = {}, order = [];
+  // one group per result (newest first, the order of handoff.json); Harbor runs have none
   data.runs.forEach(function (r) {
-    box.appendChild(OE.el("h3", null, OE.date(r.date) + " · " + r.family + " · " + r.successor.name + " " + (r.successor.version || "") + " · " + r.model.name));
+    var dir = OE.resultDir(r.source) || "";
+    if (!groups[dir]) { groups[dir] = []; order.push(dir); }
+    groups[dir].push(r);
+  });
+  var runs = [];
+  order.forEach(function (dir) { groups[dir].forEach(function (r, i) { runs.push({ r: r, head: i === 0 && dir }); }); });
+  runs.forEach(function (x) {
+    var r = x.r, dir = x.head;
+    if (dir) {
+      box.appendChild(OE.el("h3", null, "Result " + dir));
+      var p = OE.el("p", { class: "small" }, (RESULTS[dir] || "") + " ");
+      p.appendChild(OE.el("a", { href: MC + dir }, "Write-up"));
+      box.appendChild(p);
+    }
+    box.appendChild(OE.el("h4", null, OE.date(r.date) + " · " + r.family + " · " + r.successor.name + " " + (r.successor.version || "") + " · " + r.model.name));
     var meta = OE.el("p", { class: "small muted" });
     meta.appendChild(document.createTextNode("Run " + r.run_id + " (" + r.runner + "). "));
     meta.appendChild(OE.el("a", { href: "/data/runs/" + r.run_id + ".jsonl" }, "raw rows"));

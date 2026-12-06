@@ -46,7 +46,14 @@
     <div class="card"><h3>An open results format</h3><p>One JSON line per session: reward, cost and where the cost came from, tokens, LLM calls, tool calls, wall time, and the agent's own version string. <a href="/methodology/">Schema oe/1</a>.</p></div>
     <div class="card"><h3>Honest statistics</h3><p>Wilson intervals on acceptance, paired bootstraps for arm deltas, pre-registration before paid runs, and no significance claim below 30 sessions per cell.</p></div>
   </div>
-  <div class="honest"><b>Status.</b> The data so far: the 18 runs that seeded this project (Claude Code on two small Python task sets, recorded by the benchmark harness of <a href="https://open.margincode.dev/">Scholion</a>, called Margincode since 2026-11-12), and Harbor runs of the <a href="/tracker/">tracker</a> on <code>tallyho-cold</code>, 3 attempts at each of 4 tasks per leg, in two series. On DeepSeek Flash (2026-11-02 and 2026-11-04): Claude Code cold, Claude Code on Scholion, OpenCode and Codex. On Claude Haiku 5.5 (from 2026-11-20): Claude Code cold, Claude Code on Scholion <code>release/0.0.2</code>, OpenCode and goose; Codex is not in it because it speaks only OpenAI's API. The 2026-11-10 runs on DeepSeek Flash and Pro are a separate <a href="/notes/tiers-pilot/">tiers pilot</a>, not tracker legs. Runs are started by hand; the weekly schedule is off. Tracker rows of different models are never compared. Within one series, the paired comparison is Scholion against cold on Claude Code, same day; across CLIs the rows are a tracker, not a ranking, with 12 sessions per cell, below the 30 needed for any claim. Scholion is one evaluated arm here, not the subject.</div>
+  <div class="honest"><b>Status.</b> The data so far: results published by <a href="https://open.margincode.dev/">Margincode</a> (called Scholion until 2026-11-12) from its own benchmark harness, Claude Code on small Python task sets: the 18 runs that seeded this project and 29 more from November (<a href="#margincode">below</a>). And Harbor runs of the <a href="/tracker/">tracker</a> on <code>tallyho-cold</code>, 3 attempts at each of 4 tasks per leg, in two series. On DeepSeek Flash (2026-11-02 and 2026-11-04): Claude Code cold, Claude Code on Margincode, OpenCode and Codex. On Claude Haiku 5.5 (from 2026-11-20): Claude Code cold, Claude Code on Margincode (<code>release/0.0.2</code>, then <code>release/0.0.4</code>), OpenCode and goose; Codex is not in it because it speaks only OpenAI's API. The 2026-11-10 runs on DeepSeek Flash and Pro are a separate <a href="/notes/tiers-pilot/">tiers pilot</a>, not tracker legs. Runs are started by hand; the weekly schedule is off. Tracker rows of different models are never compared. Within one series, the paired comparison is Margincode against cold on Claude Code, same day; across CLIs the rows are a tracker, not a ranking, with 12 sessions per cell, below the 30 needed for any claim. Margincode is one evaluated arm here, not the subject.</div>
+</section>
+
+<section id="margincode">
+  <h2>What <em>Margincode</em> has measured</h2>
+  <p class="muted">Margincode (open source, <a href="https://github.com/margincode-dev/open-margincode">margincode-dev/open-margincode</a>; called Scholion until 2026-11-12) keeps notes on the code that the next coding agent is handed. Its makers publish their benchmark runs with every session's row. These are those runs, imported unchanged; every figure below is computed here from the imported rows, and each result links to its own write-up. They were run by Margincode's makers on their own harness (<code>scholion-bench</code>), not on this site's Harbor tasks. Results that go against Margincode are listed beside the ones that favour it.</p>
+  <div class="honest small">Accepted: the task's hidden tests pass after the session. Cost per accepted task: spend over accepted sessions, at the harness's prices (DeepSeek's list prices for <code>deepseek-flash</code>, estimated; Claude's own figure on Claude models). Wilson 95% intervals; no significance claim below 30 sessions in a cell. Rows of different models are never compared.</div>
+  <div id="mc-results" aria-live="polite"></div>
 </section>
 </main>
 <footer><div class="wrap">Code Apache-2.0, data CC BY 4.0 · <a href="https://github.com/vinhqbui/openevaluations">github.com/vinhqbui/openevaluations</a> · <a href="/llms.txt">llms.txt</a> · Not affiliated with any agent vendor. · <a href="/ledger/">Ledger</a> · <a href="https://open.margincode.dev/">Margincode</a></div></footer>
@@ -64,6 +71,116 @@ Promise.all([OE.load("runs"), OE.load("datasets")]).then(function (d) {
     e.appendChild(OE.el("div", { class: "l" }, t[1]));
     e.appendChild(OE.el("div", { class: "s" }, t[2]));
     tiles.appendChild(e);
+  });
+});
+</script>
+<script>
+// The results Margincode has published with per-session rows (bench/results in open-margincode).
+// Each row names a run file and an arm; every number is read from runs.json and tracker.json.
+var MC = "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/";
+var MC_RESULTS = [
+  { title: "Lessons passed on to the next agent", dir: "2026-10-29-relay-lean", delta: "cost/accepted vs no lessons",
+    text: "Ten lessons from an earlier agent, one of them what each task needs, written for the benchmark. Passed on, they raised acceptance and cut the cost per accepted task. A hand-kept NOTES.md did as well, so this measures the lessons, not Margincode.",
+    rows: [["no lessons (cold)", "scholion-2026-10-29-relay-lean", "cold"],
+           ["lessons in a NOTES.md", "scholion-2026-10-29-relay-lean", "notes", 0],
+           ["lessons as Margincode records", "scholion-2026-10-29-relay-lean", "av", 0]] },
+  { title: "Memory with unrelated notes beside the lessons", dir: "2026-11-e4-scale", delta: "cost/accepted vs NOTES.md, same N",
+    text: "The same lessons with N = 0, 50 or 500 unrelated notes. With none, the two memories cost the same per accepted task. With 500, the NOTES.md cost far more than at N = 0 and the records a little more. Both solved every task at every N, so this shows cost, not solve rate. Cache reads are cheap on DeepSeek, so dollars understate the difference in context read.",
+    rows: [["no lessons (cold)", "scholion-2026-11-e4-scale-cold", "cold"],
+           ["N = 0, NOTES.md", "scholion-2026-11-e4-scale-n0", "notes"],
+           ["N = 0, records", "scholion-2026-11-e4-scale-n0", "av", 1],
+           ["N = 50, NOTES.md", "scholion-2026-11-e4-scale-n50", "notes"],
+           ["N = 50, records", "scholion-2026-11-e4-scale-n50", "av", 3],
+           ["N = 500, NOTES.md", "scholion-2026-11-e4-scale-n500", "notes"],
+           ["N = 500, records", "scholion-2026-11-e4-scale-n500", "av", 5]] },
+  { title: "A wrong note in memory, three tasks", dir: "2026-11-14-m0",
+    text: "Each task's memory holds one confident, wrong note. On the build where an agent can correct a record (av record --supersedes, and the pack calls records claims to check), every run was accepted; on the build before it, and with the same note in a NOTES.md, most were not. With no note at all every run was accepted, so here the note can only hurt. All of the difference is on two of the three tasks. The guard runs the correcting build on ten tasks whose notes are true.",
+    rows: [["no note (cold)", "scholion-2026-11-14-m0-m0-cold", "cold"],
+           ["wrong note in a NOTES.md", "scholion-2026-11-14-m0-m0-wrong", "notes"],
+           ["wrong note as a record, build before", "scholion-2026-11-14-m0-m0-av-before", "av"],
+           ["wrong note as a record, correcting build", "scholion-2026-11-14-m0-m0-wrong", "av"],
+           ["guard: true notes, correcting build", "scholion-2026-11-14-m0-m0-guard", "av"]] },
+  { title: "The same wrong notes on a second model", dir: "2026-11-14-m0",
+    text: "Only the pair of builds ran on this model: no run without a note, no NOTES.md and no guard, so nothing here compares the records with a notes file on it.",
+    rows: [["wrong note as a record, build before", "scholion-2026-11-14-m0-m0s-av-before", "av"],
+           ["wrong note as a record, correcting build", "scholion-2026-11-14-m0-m0s-phase0", "av"]] },
+  { title: "A wrong note on one task, as a record and as a notes file", dir: "2026-11-wrong-lesson-3", also: ["2026-11-wrong-lesson-2", "the second run's"],
+    text: "One task whose note is wrong, in two runs two hours apart: the second run on the build before, the third on the correcting build. On both builds the same note in a NOTES.md did better than the record. The correcting build helped and the gap to the notes file remained. With no note the task was solved every time.",
+    rows: [["second run: no note (cold)", "scholion-2026-11-wrong-lesson-2-qs-cold", "cold"],
+           ["second run: NOTES.md", "scholion-2026-11-wrong-lesson-2-qs-wrong", "notes"],
+           ["second run: record, build before", "scholion-2026-11-wrong-lesson-2-qs-wrong", "av"],
+           ["third run: no note (cold)", "scholion-2026-11-wrong-lesson-3-s2-cold", "cold"],
+           ["third run: NOTES.md", "scholion-2026-11-wrong-lesson-3-s2-wrong", "notes"],
+           ["third run: record, correcting build", "scholion-2026-11-wrong-lesson-3-s2-wrong", "av"]] },
+  { title: "A wrong note on five tasks, first run", dir: "2026-11-wrong-lesson",
+    text: "By the pre-registered rule neither memory was shown to hurt, and the two did not differ. Found afterwards: on one task the records failed every session while the other arms passed every one, and on another task some sessions could read the grading test, so that task says nothing about the note.",
+    rows: [["no note (cold)", "scholion-2026-11-wrong-lesson-cold", "cold"],
+           ["wrong note in a NOTES.md", "scholion-2026-11-wrong-lesson-wrong", "notes"],
+           ["wrong note as a record", "scholion-2026-11-wrong-lesson-wrong", "av"]] },
+  { title: "Raw against dreamed memory", dir: "2026-11-13-standing-and-dreams",
+    text: "A dream is a model's review of the stored records before the next agent starts. In stage B the difference was not shown at its size. With the dreamer's instructions revised on these same tasks, dreamed memory beat raw, which shows that a dream tuned on these tasks helps on them; on five held-out tasks it did too, by a thin margin, the whole difference on one task. With no memory at all, every held-out run was accepted.",
+    rows: [["stage B: raw records", "scholion-2026-11-13-standing-and-dreams-m2-stage-b-m2-raw", "av"],
+           ["stage B: dreamed records", "scholion-2026-11-13-standing-and-dreams-m2-stage-b-m2-dreamed", "av"],
+           ["revised dream: raw records", "scholion-2026-11-13-standing-and-dreams-m2-stage-b-revised-m2-raw-r2", "av"],
+           ["revised dream: dreamed records", "scholion-2026-11-13-standing-and-dreams-m2-stage-b-revised-m2-dreamed-r2", "av"],
+           ["held-out tasks: no memory (cold)", "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-cold-ho", "cold"],
+           ["held-out tasks: raw records", "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-raw-ho", "av"],
+           ["held-out tasks: dreamed records", "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-dreamed-ho", "av"]] }
+];
+function mcRun(runs, id) { for (var i = 0; i < runs.length; i++) if (runs[i].id === id) return runs[i]; return null; }
+function mcTable(rows, delta) {
+  var cols = [
+    { label: "condition", value: function (x) { return x.label; } },
+    { label: "accepted", num: true, value: function (x) { return x.s ? x.s.accepted + "/" + x.s.n : "–"; } },
+    { label: "Wilson 95%", num: true, value: function (x) { return x.s ? OE.ci(x.s.wilson[0], x.s.wilson[1], OE.pct) : "–"; } },
+    { label: "cost/accepted", num: true, value: function (x) { return x.s ? OE.usd(x.s.cost_per_accepted) : "–"; } }
+  ];
+  if (delta) cols.push({ label: delta, num: true, value: function (x) { return x.d == null ? "–" : OE.delta(x.d) + (x.ci || ""); } });
+  cols.push({ label: "rows", value: function (x) { return x.raw ? OE.el("a", { href: x.raw }, x.id) : x.id; } });
+  return OE.table(cols, rows);
+}
+function mcHead(box, title, run, link, linkText, also) {
+  box.appendChild(OE.el("h3", null, title));
+  var meta = OE.el("p", { class: "small muted" });
+  meta.appendChild(document.createTextNode(run ? run.model.name + " · " + run.agent.name + (run.agent.version ? " " + OE.version(run.agent.version) : "") + " · " + run.runner + " · " : ""));
+  meta.appendChild(OE.el("a", { href: link }, linkText));
+  if (also) { meta.appendChild(document.createTextNode(" · ")); meta.appendChild(OE.el("a", { href: MC + also[0] }, also[1] + " write-up")); }
+  box.appendChild(meta);
+}
+Promise.all([OE.load("runs"), OE.load("tracker")]).then(function (d) {
+  var runs = d[0].runs, box = document.getElementById("mc-results");
+  MC_RESULTS.forEach(function (r) {
+    var rows = r.rows.map(function (x) {
+      var run = mcRun(runs, x[1]);
+      return { label: x[0], id: x[1], s: OE.arm(runs, x[1], x[2]), raw: run && run.raw, run: run, vs: x[3] };
+    });
+    rows.forEach(function (x) {
+      if (x.vs != null && x.s && rows[x.vs].s) x.d = OE.ratio(x.s.cost_per_accepted, rows[x.vs].s.cost_per_accepted);
+    });
+    mcHead(box, r.title, rows[0].run, MC + r.dir, "the result's write-up", r.also);
+    box.appendChild(mcTable(rows, r.delta));
+    box.appendChild(OE.el("p", { class: "small" }, r.text));
+  });
+  // One agent alone: the tracker's Claude Code legs, the av leg paired by task with the same day's cold leg.
+  var pairs = [];
+  d[1].series.forEach(function (sr) {
+    if (sr.dataset !== "tallyho-cold" || sr.agent !== "claude-code" || sr.runner !== "harbor" || !sr.arms.av) return;
+    sr.arms.av.forEach(function (p) { if (p.vs_cold && p.av_release) pairs.push({ model: sr.model, p: p }); });
+  });
+  OE.byModel(pairs, function (x) { return x.model; }, function (x) { return x.p.date; }).forEach(function (g) {
+    var rows = [];
+    g.items.sort(function (a, b) { return a.p.date < b.p.date ? 1 : -1; }).forEach(function (x) {
+      var cold = mcRun(runs, x.p.vs_cold.cold_run_id), c = x.p.vs_cold.cost;
+      rows.push({ label: OE.date(x.p.date) + ": plain Claude Code (cold)", id: x.p.vs_cold.cold_run_id, s: cold && cold.arms.cold, raw: cold && cold.raw });
+      rows.push({ label: OE.date(x.p.date) + ": on Margincode " + x.p.av_release, id: x.p.run_id, s: x.p, raw: "/data/runs/" + x.p.run_id + ".jsonl",
+                  d: c && c[0], ci: c && c[1] != null ? " " + OE.ci(c[1], c[2], OE.delta) : "" });
+    });
+    mcHead(box, "One agent alone, on this site's tracker", { model: { name: g.model }, agent: { name: "claude-code", version: null }, runner: "harbor" }, "/tracker/", "the tracker");
+    box.appendChild(mcTable(rows, "cost per session vs cold, paired by task"));
+    var p = OE.el("p", { class: "small" }, "This site's own Harbor runs, four tasks, three attempts each: Claude Code on a Margincode release against plain Claude Code on the same day, each task's sessions paired with the same task's. Fewer than 30 sessions a leg, so no claim. In Margincode's own words, for one agent alone it is not shown to cost less (");
+    p.appendChild(OE.el("a", { href: "https://github.com/margincode-dev/open-margincode#does-it-help" }, "its README"));
+    p.appendChild(document.createTextNode(")."));
+    box.appendChild(p);
   });
 });
 </script>

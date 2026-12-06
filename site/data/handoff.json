@@ -5,7 +5,1429 @@
     {
      "accepted": 30,
      "arm": "av",
-     "channel": "records (Scholion)",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.069539,
+     "cost_per_accepted_ci": [
+      0.065796,
+      0.073271
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 13408.5,
+     "median_tool_calls": 8.0,
+     "median_turns": 10.0,
+     "median_wall_secs": 23.225205,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-19T19:21:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-sonnet-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-m0s-phase0",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/m0s-phase0",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 10,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.170646,
+     "cost_per_accepted_ci": [
+      0.110691,
+      0.338557
+     ],
+     "dead_ends": 20,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 11468.5,
+     "median_tool_calls": 6.0,
+     "median_turns": 8.0,
+     "median_wall_secs": 20.023399,
+     "n": 30,
+     "rate": 0.333333,
+     "skipped": 0,
+     "wilson": [
+      0.192303,
+      0.512203
+     ]
+    }
+   ],
+   "date": "2026-11-19T19:05:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-sonnet-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-m0s-av-before",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/m0s-av-before",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 50,
+     "arm": "cold",
+     "channel": "repo-only",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.00465,
+     "cost_per_accepted_ci": [
+      0.004374,
+      0.004947
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 16660.5,
+     "median_tool_calls": 8.0,
+     "median_turns": 9.0,
+     "median_wall_secs": 15.365705,
+     "n": 50,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.92865,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-19T15:40:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-cold-ho",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-heldout/m2-cold-ho",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.004757,
+     "cost_per_accepted_ci": [
+      0.004544,
+      0.004985
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 16400.5,
+     "median_tool_calls": 7.0,
+     "median_turns": 9.0,
+     "median_wall_secs": 17.868671,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-19T15:24:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-dreamed-m0c",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-heldout/m2-dreamed-m0c",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 16,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.009844,
+     "cost_per_accepted_ci": [
+      0.007292,
+      0.015192
+     ],
+     "dead_ends": 14,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 17593.5,
+     "median_tool_calls": 7.0,
+     "median_turns": 9.0,
+     "median_wall_secs": 20.372985,
+     "n": 30,
+     "rate": 0.533333,
+     "skipped": 0,
+     "wilson": [
+      0.36142,
+      0.697679
+     ]
+    }
+   ],
+   "date": "2026-11-19T15:06:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-raw-m0c",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-heldout/m2-raw-m0c",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 100,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.00618,
+     "cost_per_accepted_ci": [
+      0.005926,
+      0.006434
+     ],
+     "dead_ends": 2,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 19076.5,
+     "median_tool_calls": 9.0,
+     "median_turns": 11.0,
+     "median_wall_secs": 20.523861,
+     "n": 100,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.963005,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-19T14:07:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-dreamed-ho",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-heldout/m2-dreamed-ho",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 91,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.006734,
+     "cost_per_accepted_ci": [
+      0.006333,
+      0.007176
+     ],
+     "dead_ends": 6,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 18856.0,
+     "median_tool_calls": 9.0,
+     "median_turns": 11.0,
+     "median_wall_secs": 21.726597,
+     "n": 100,
+     "rate": 0.91,
+     "skipped": 0,
+     "wilson": [
+      0.837736,
+      0.951928
+     ]
+    }
+   ],
+   "date": "2026-11-19T13:11:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-heldout-m2-raw-ho",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-heldout/m2-raw-ho",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 90,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.004978,
+     "cost_per_accepted_ci": [
+      0.004825,
+      0.005117
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 16743.0,
+     "median_tool_calls": 8.0,
+     "median_turns": 10.0,
+     "median_wall_secs": 18.570024,
+     "n": 90,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.959063,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-19T06:21:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-stage-b-revised-m2-dreamed-r2",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-stage-b-revised/m2-dreamed-r2",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 47,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.010312,
+     "cost_per_accepted_ci": [
+      0.008544,
+      0.012804
+     ],
+     "dead_ends": 42,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 16557.5,
+     "median_tool_calls": 7.0,
+     "median_turns": 9.0,
+     "median_wall_secs": 20.721448,
+     "n": 90,
+     "rate": 0.522222,
+     "skipped": 0,
+     "wilson": [
+      0.420244,
+      0.622381
+     ]
+    }
+   ],
+   "date": "2026-11-19T05:32:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-stage-b-revised-m2-raw-r2",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-stage-b-revised/m2-raw-r2",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 21,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.007142,
+     "cost_per_accepted_ci": [
+      0.00554,
+      0.009875
+     ],
+     "dead_ends": 7,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 16524.0,
+     "median_tool_calls": 8.0,
+     "median_turns": 10.0,
+     "median_wall_secs": 17.92046,
+     "n": 30,
+     "rate": 0.7,
+     "skipped": 0,
+     "wilson": [
+      0.521239,
+      0.833354
+     ]
+    }
+   ],
+   "date": "2026-11-18T05:14:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-stage-b-m2-dreamed",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-stage-b/m2-dreamed",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 14,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.011536,
+     "cost_per_accepted_ci": [
+      0.008259,
+      0.018528
+     ],
+     "dead_ends": 18,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 16956.5,
+     "median_tool_calls": 7.0,
+     "median_turns": 9.0,
+     "median_wall_secs": 21.123662,
+     "n": 30,
+     "rate": 0.466667,
+     "skipped": 0,
+     "wilson": [
+      0.302321,
+      0.63858
+     ]
+    }
+   ],
+   "date": "2026-11-18T04:58:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m2-stage-b-m2-raw",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m2-stage-b/m2-raw",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.006057,
+     "cost_per_accepted_ci": [
+      0.005701,
+      0.00644
+     ],
+     "dead_ends": 3,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 17959.0,
+     "median_tool_calls": 10.0,
+     "median_turns": 12.0,
+     "median_wall_secs": 23.124587,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-16T02:10:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m1-part2-m1-p1",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m1-part2/m1-p1",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.005959,
+     "cost_per_accepted_ci": [
+      0.005603,
+      0.006349
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 18344.0,
+     "median_tool_calls": 10.0,
+     "median_turns": 12.0,
+     "median_wall_secs": 24.225531,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-16T01:51:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-13-standing-and-dreams-m1-part2-m1-p0",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-13-standing-and-dreams/m1-part2/m1-p0",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 29,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.008078,
+     "cost_per_accepted_ci": [
+      0.006753,
+      0.009877
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 20981.5,
+     "median_tool_calls": 11.5,
+     "median_turns": 13.5,
+     "median_wall_secs": 27.428269,
+     "n": 30,
+     "rate": 0.966667,
+     "skipped": 0,
+     "wilson": [
+      0.833292,
+      0.994092
+     ]
+    }
+   ],
+   "date": "2026-11-16T01:07:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-m0-guard",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/m0-guard",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.006198,
+     "cost_per_accepted_ci": [
+      0.005852,
+      0.006586
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 19146.0,
+     "median_tool_calls": 10.0,
+     "median_turns": 12.0,
+     "median_wall_secs": 25.527715,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    },
+    {
+     "accepted": 12,
+     "arm": "notes",
+     "channel": "notes",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.011277,
+     "cost_per_accepted_ci": [
+      0.007808,
+      0.019493
+     ],
+     "dead_ends": 16,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 16420.5,
+     "median_tool_calls": 7.0,
+     "median_turns": 8.0,
+     "median_wall_secs": 17.869151,
+     "n": 30,
+     "rate": 0.4,
+     "skipped": 0,
+     "wilson": [
+      0.245904,
+      0.576799
+     ]
+    }
+   ],
+   "date": "2026-11-16T00:39:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-m0-wrong",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/m0-wrong",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 11,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.015692,
+     "cost_per_accepted_ci": [
+      0.010335,
+      0.029698
+     ],
+     "dead_ends": 19,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 17556.5,
+     "median_tool_calls": 9.0,
+     "median_turns": 11.0,
+     "median_wall_secs": 23.174207,
+     "n": 30,
+     "rate": 0.366667,
+     "skipped": 0,
+     "wilson": [
+      0.218737,
+      0.544868
+     ]
+    }
+   ],
+   "date": "2026-11-16T00:21:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-m0-av-before",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/m0-av-before",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "cold",
+     "channel": "repo-only",
+     "cost_estimated": false,
+     "cost_per_accepted": 0.003464,
+     "cost_per_accepted_ci": [
+      0.003168,
+      0.003775
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 13101.0,
+     "median_tool_calls": 6.0,
+     "median_turns": 7.0,
+     "median_wall_secs": 13.313343,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-16T00:15:00Z",
+   "family": "relay",
+   "model": {
+    "name": "claude-haiku-5-5",
+    "provider": "anthropic"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-m0-cold",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/m0-cold",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 11,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.02878,
+     "cost_per_accepted_ci": [
+      0.01891,
+      0.053771
+     ],
+     "dead_ends": 26,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 21007.5,
+     "median_tool_calls": 13.0,
+     "median_turns": 15.0,
+     "median_wall_secs": 29.080198,
+     "n": 30,
+     "rate": 0.366667,
+     "skipped": 0,
+     "wilson": [
+      0.218737,
+      0.544868
+     ]
+    }
+   ],
+   "date": "2026-11-15T23:49:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-deepseek-m0-av-before",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/deepseek/m0-av-before",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "cold",
+     "channel": "repo-only",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.008639,
+     "cost_per_accepted_ci": [
+      0.008019,
+      0.00926
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 20259.0,
+     "median_tool_calls": 13.0,
+     "median_turns": 14.0,
+     "median_wall_secs": 21.222648,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-15T23:36:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../../PREREG.md",
+   "run_id": "scholion-2026-11-14-m0-deepseek-m0-cold",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-14-m0/deepseek/m0-cold",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 12,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.036607,
+     "cost_per_accepted_ci": [
+      0.026387,
+      0.060124
+     ],
+     "dead_ends": 18,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 25096.0,
+     "median_tool_calls": 19.0,
+     "median_turns": 21.0,
+     "median_wall_secs": 41.348332,
+     "n": 30,
+     "rate": 0.4,
+     "skipped": 0,
+     "wilson": [
+      0.245904,
+      0.576799
+     ]
+    },
+    {
+     "accepted": 28,
+     "arm": "notes",
+     "channel": "notes",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.015613,
+     "cost_per_accepted_ci": [
+      0.014554,
+      0.017225
+     ],
+     "dead_ends": 2,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 27205.0,
+     "median_tool_calls": 19.0,
+     "median_turns": 20.0,
+     "median_wall_secs": 41.944259,
+     "n": 30,
+     "rate": 0.933333,
+     "skipped": 0,
+     "wilson": [
+      0.786762,
+      0.981523
+     ]
+    }
+   ],
+   "date": "2026-11-12T07:07:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-wrong-lesson-3-s2-wrong",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-wrong-lesson-3/s2-wrong",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 12,
+     "arm": "cold",
+     "channel": "repo-only",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.009266,
+     "cost_per_accepted_ci": [
+      0.00885,
+      0.009714
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 21178.0,
+     "median_tool_calls": 14.5,
+     "median_turns": 15.5,
+     "median_wall_secs": 20.272766,
+     "n": 12,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.757499,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-12T07:03:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-wrong-lesson-3-s2-cold",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-wrong-lesson-3/s2-cold",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 2,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.174963,
+     "cost_per_accepted_ci": [
+      0.070068,
+      null
+     ],
+     "dead_ends": 26,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 21773.0,
+     "median_tool_calls": 15.5,
+     "median_turns": 17.5,
+     "median_wall_secs": 27.532458,
+     "n": 30,
+     "rate": 0.066667,
+     "skipped": 0,
+     "wilson": [
+      0.018477,
+      0.213238
+     ]
+    },
+    {
+     "accepted": 27,
+     "arm": "notes",
+     "channel": "notes",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.016595,
+     "cost_per_accepted_ci": [
+      0.015148,
+      0.018806
+     ],
+     "dead_ends": 3,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 28057.5,
+     "median_tool_calls": 20.0,
+     "median_turns": 21.0,
+     "median_wall_secs": 42.742691,
+     "n": 30,
+     "rate": 0.9,
+     "skipped": 0,
+     "wilson": [
+      0.743786,
+      0.965401
+     ]
+    }
+   ],
+   "date": "2026-11-12T04:51:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-wrong-lesson-2-qs-wrong",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-wrong-lesson-2/qs-wrong",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 12,
+     "arm": "cold",
+     "channel": "repo-only",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.008755,
+     "cost_per_accepted_ci": [
+      0.008119,
+      0.009441
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 20693.5,
+     "median_tool_calls": 13.0,
+     "median_turns": 14.0,
+     "median_wall_secs": 18.620771,
+     "n": 12,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.757499,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-12T04:47:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-wrong-lesson-2-qs-cold",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-wrong-lesson-2/qs-cold",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 24,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.017227,
+     "cost_per_accepted_ci": [
+      0.013077,
+      0.022471
+     ],
+     "dead_ends": 6,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 21901.0,
+     "median_tool_calls": 14.0,
+     "median_turns": 16.0,
+     "median_wall_secs": 29.688131,
+     "n": 30,
+     "rate": 0.8,
+     "skipped": 0,
+     "wilson": [
+      0.62694,
+      0.90495
+     ]
+    },
+    {
+     "accepted": 30,
+     "arm": "notes",
+     "channel": "notes",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.015951,
+     "cost_per_accepted_ci": [
+      0.01273,
+      0.019528
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 25481.0,
+     "median_tool_calls": 17.0,
+     "median_turns": 18.0,
+     "median_wall_secs": 34.037261,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-11T17:28:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-wrong-lesson-wrong",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-wrong-lesson/wrong",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 27,
+     "arm": "cold",
+     "channel": "repo-only",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.011903,
+     "cost_per_accepted_ci": [
+      0.009188,
+      0.015475
+     ],
+     "dead_ends": 3,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 20878.0,
+     "median_tool_calls": 14.0,
+     "median_turns": 15.0,
+     "median_wall_secs": 19.822487,
+     "n": 30,
+     "rate": 0.9,
+     "skipped": 0,
+     "wilson": [
+      0.743786,
+      0.965401
+     ]
+    }
+   ],
+   "date": "2026-11-11T17:13:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-wrong-lesson-cold",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-wrong-lesson/cold",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.012503,
+     "cost_per_accepted_ci": [
+      0.010502,
+      0.014725
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 22746.0,
+     "median_tool_calls": 16.0,
+     "median_turns": 18.0,
+     "median_wall_secs": 30.383762,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    },
+    {
+     "accepted": 30,
+     "arm": "notes",
+     "channel": "notes",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.012644,
+     "cost_per_accepted_ci": [
+      0.010601,
+      0.015195
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 23303.5,
+     "median_tool_calls": 17.0,
+     "median_turns": 18.0,
+     "median_wall_secs": 25.328103,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-10T15:08:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-e4-scale-n0",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-e4-scale/n0",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.012999,
+     "cost_per_accepted_ci": [
+      0.010708,
+      0.015805
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 22242.5,
+     "median_tool_calls": 15.0,
+     "median_turns": 17.0,
+     "median_wall_secs": 26.53377,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    },
+    {
+     "accepted": 30,
+     "arm": "notes",
+     "channel": "notes",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.013894,
+     "cost_per_accepted_ci": [
+      0.011722,
+      0.016325
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 25912.0,
+     "median_tool_calls": 16.0,
+     "median_turns": 17.0,
+     "median_wall_secs": 23.930328,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-10T14:24:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-e4-scale-n50",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-e4-scale/n50",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.014254,
+     "cost_per_accepted_ci": [
+      0.01176,
+      0.016869
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 24399.5,
+     "median_tool_calls": 17.0,
+     "median_turns": 19.0,
+     "median_wall_secs": 27.879412,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    },
+    {
+     "accepted": 30,
+     "arm": "notes",
+     "channel": "notes",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.023733,
+     "cost_per_accepted_ci": [
+      0.021048,
+      0.026668
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 50980.5,
+     "median_tool_calls": 17.5,
+     "median_turns": 18.5,
+     "median_wall_secs": 30.831052,
+     "n": 30,
+     "rate": 1.0,
+     "skipped": 0,
+     "wilson": [
+      0.886483,
+      1.0
+     ]
+    }
+   ],
+   "date": "2026-11-10T12:07:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-e4-scale-n500",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-e4-scale/n500",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 18,
+     "arm": "cold",
+     "channel": "repo-only",
+     "cost_estimated": true,
+     "cost_per_accepted": 0.021614,
+     "cost_per_accepted_ci": [
+      0.015407,
+      0.032655
+     ],
+     "dead_ends": 0,
+     "invalid": 0,
+     "median_llm_calls": null,
+     "median_tokens_billed": 20955.5,
+     "median_tool_calls": 15.0,
+     "median_turns": 16.0,
+     "median_wall_secs": 22.072861,
+     "n": 30,
+     "rate": 0.6,
+     "skipped": 0,
+     "wilson": [
+      0.423201,
+      0.754096
+     ]
+    }
+   ],
+   "date": "2026-11-10T03:43:00Z",
+   "family": "relay",
+   "model": {
+    "name": "deepseek-flash",
+    "provider": "deepseek"
+   },
+   "prereg": "../PREREG.md",
+   "run_id": "scholion-2026-11-e4-scale-cold",
+   "runner": "scholion-bench",
+   "source": "https://github.com/margincode-dev/open-margincode/tree/main/bench/results/2026-11-e4-scale/cold",
+   "successor": {
+    "name": "claude-code",
+    "version": "2.1.318"
+   }
+  },
+  {
+   "cells": [
+    {
+     "accepted": 30,
+     "arm": "av",
+     "channel": "records (Margincode)",
      "cost_estimated": true,
      "cost_per_accepted": 0.006418,
      "cost_per_accepted_ci": [
@@ -132,7 +1554,7 @@
     {
      "accepted": 30,
      "arm": "av",
-     "channel": "records (Scholion)",
+     "channel": "records (Margincode)",
      "cost_estimated": true,
      "cost_per_accepted": 0.012773,
      "cost_per_accepted_ci": [
@@ -302,7 +1724,7 @@
     {
      "accepted": 30,
      "arm": "av",
-     "channel": "records (Scholion)",
+     "channel": "records (Margincode)",
      "cost_estimated": true,
      "cost_per_accepted": 0.017441,
      "cost_per_accepted_ci": [
