@@ -223,7 +223,7 @@ amendment judges them, the order, publication whatever the rows show, and what i
   sessions per arm: descriptive, no claim. The rows of 2026-11-21 (release 0.0.4) and of this
   run may be shown side by side, each labelled with its release. A difference between the two
   runs is not a tested effect: they are different days, 12 sessions each.
-- **Added at 06:05 UTC on 2026-12-06, before any full leg and before any goose trial that
+- **Added at 06:02 UTC on 2026-12-06, before any full leg and before any goose trial that
   reached the model: goose's version.** goose's latest GitHub release, `v1.62.0` (published
   2026-12-04), ships only `goose-acp` archives: no `download_cli.sh` and no CLI archive, so
   Harbor's goose install fails on it with a 404. The goose smoke trial failed that way before
