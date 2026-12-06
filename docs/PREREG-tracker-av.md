@@ -223,3 +223,12 @@ amendment judges them, the order, publication whatever the rows show, and what i
   sessions per arm: descriptive, no claim. The rows of 2026-11-21 (release 0.0.4) and of this
   run may be shown side by side, each labelled with its release. A difference between the two
   runs is not a tested effect: they are different days, 12 sessions each.
+- **Added at 06:05 UTC on 2026-12-06, before any full leg and before any goose trial that
+  reached the model: goose's version.** goose's latest GitHub release, `v1.62.0` (published
+  2026-12-04), ships only `goose-acp` archives: no `download_cli.sh` and no CLI archive, so
+  Harbor's goose install fails on it with a 404. The goose smoke trial failed that way before
+  the agent started (no tokens, $0), which is an infrastructure failure under the rule of
+  2026-11-20. The goose leg therefore runs the newest goose release that ships the CLI,
+  `v1.61.1` (published 2026-11-26), passed as `--ak version=v1.61.1` and `GOOSE_VERSION=v1.61.1`,
+  and its smoke trial is run again once on it. Nothing else changes; the fallbacks to `cline`
+  and `mini-swe-agent` stay for a goose that cannot run on the key or reports no tokens.
