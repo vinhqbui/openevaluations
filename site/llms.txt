@@ -2,6 +2,7 @@
 
 > Open, longitudinal evaluations of coding-agent CLIs (Claude Code, OpenCode and goose; Codex in the earlier DeepSeek series). The same small task sets are run by hand against new CLI versions. Every session's raw row is published in an open JSON Lines format (oe/1). There is also a runnable benchmark for handing a task from one agent to another. Code Apache-2.0, data CC BY 4.0.
 
+This is how Margincode (https://margincode.dev/) evaluates coding agents. The site is run by Margincode's makers; every task set, rule and raw row is public.
 Source: https://github.com/vinhqbui/openevaluations
 Status: early. The data so far is the results Margincode (called Scholion until 2026-11-12) has published from its own benchmark harness, Claude Code on small Python task sets (the 18 runs that seeded this project and 29 more from November), and Harbor runs of the tracker on tallyho-cold (3 attempts at each of 4 tasks per leg) in two series, one per model, plus a pilot of easy and hard tiers on DeepSeek Flash and Pro (2026-11-10, a separate pre-registered test). Runs are started by hand; the weekly schedule is off.
 
